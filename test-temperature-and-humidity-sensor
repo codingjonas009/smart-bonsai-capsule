@@ -1,0 +1,19 @@
+import time
+import board
+import adafruit_dht
+
+
+dht_device = adafruit_dht.DHT11(board.D4)
+
+while True:
+    try:
+        temperature = dht_device.temperature
+        humidity = dht_device.humidity
+        print(f"Temperatur: {temperature:.1f} C - Luftfeuchtigkeit: {humidity:.1f} %")
+    except RuntimeError as error:
+        print(f"Lesefehler: {error.args[0]}")
+    except Exception as error:
+        dht_device.exit()
+        raise error
+
+    time.sleep(0.5)
